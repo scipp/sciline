@@ -274,8 +274,10 @@ class Pipeline(DataGraph):
                 paths = _find_paths_to_targets(nx_graph, missing, targets)
                 info = _format_paths_msg(nx_graph, paths)
             else:
-                nodes = ", ".join(map(key_name, nx_graph.nodes))
-                info = f'{e} Requested node not in graph. Did you mean one of: {nodes}?'
+                info = (
+                    f'{e} Requested node not in graph. Check the requested '
+                    'target(s) for any typos.'
+                )
             # Not raising `from e` because that includes noisy traceback of internals,
             # which are not relevant to the user.
             raise type(e)(f'{info}\n\n') from None
